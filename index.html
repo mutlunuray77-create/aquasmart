@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      AquaSmart — Sürdürülebilir Şehirler, Akıllı Tarım ve Su Yönetimi
+    </title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <!-- Sol Menü -->
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-logo">A</div>
+          <div>
+            <h1>AquaSmart</h1>
+            <p>Akıllı Su & Tarım Paneli</p>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-btn active" data-tab="dashboard">
+            📊 Genel Bakış
+          </button>
+          <button class="nav-btn" data-tab="irrigation">
+            🌱 Akıllı Sulama
+          </button>
+          <button class="nav-btn" data-tab="water">💧 Su & Kaçak Takibi</button>
+          <button class="nav-btn" data-tab="calculator">
+            ⚙️ Nasıl Çalışır & Etki
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="status-dot"></div>
+          <span>Sistem Çevrimiçi (Simülasyon)</span>
+        </div>
+      </aside>
+
+      <!-- Ana İçerik -->
+      <main class="main">
+        <!-- Üst Bilgi -->
+        <header class="topbar">
+          <div>
+            <h2 id="page-title">Genel Bakış</h2>
+            <p id="page-subtitle">
+              Sürdürülebilir Şehirler, Akıllı Tarım ve Su Yönetimi canlı karar
+              destek paneli
+            </p>
+          </div>
+          <div class="top-badges">
+            <span class="badge" id="weather-badge">☁️ Yarın: %80 Yağış</span>
+            <span class="badge badge-teal" id="system-badge"
+              >Otomatik Mod: Açık</span
+            >
+          </div>
+        </header>
+
+        <!-- SEKME 1: GENEL BAKIŞ -->
+        <section id="tab-dashboard" class="tab-content active">
+          <div class="alert-banner" id="main-decision-banner">
+            <strong>Anlık Karar Motoru:</strong> Toprak nemi optimum seviyede ve
+            yarın yağış bekleniyor. Sulama otomatik olarak ertelendi.
+          </div>
+
+          <div class="grid-4">
+            <div class="card stat-card">
+              <span class="stat-label">Tasarruf Edilen Su</span>
+              <strong class="stat-value" id="stat-saved">1.420 L</strong>
+              <span class="stat-sub">Bu hafta (geleneksele göre %38↓)</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-label">Ortalama Toprak Nemi</span>
+              <strong class="stat-value" id="stat-moisture">%42</strong>
+              <span class="stat-sub">Hedef aralık: %35 – %60</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-label">Aktif Vana Sayısı</span>
+              <strong class="stat-value" id="stat-valves">0 / 3</strong>
+              <span class="stat-sub" id="stat-valves-sub"
+                >Tüm vanalar kapalı</span
+              >
+            </div>
+            <div class="card stat-card">
+              <span class="stat-label">Yağmur Suyu Deposu</span>
+              <strong class="stat-value" id="stat-tank">%74</strong>
+              <span class="stat-sub">3.700 L / 5.000 L kapasite</span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Haftalık Su Tüketimi Karşılaştırması (Litre)</h3>
+              <p class="card-desc">
+                Geleneksel sabit saatli sulama ile AquaSmart akıllı sulama farkı
+              </p>
+              <div class="chart" id="weekly-chart"></div>
+              <div class="legend">
+                <span><i class="dot gray"></i> Geleneksel Sulama</span>
+                <span><i class="dot teal"></i> AquaSmart (Akıllı)</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Canlı Sistem Günlüğü</h3>
+              <p class="card-desc">
+                Karar motoru ve sensörlerden gelen son olaylar
+              </p>
+              <ul class="log-list" id="log-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEKME 2: AKILLI SULAMA -->
+        <section id="tab-irrigation" class="tab-content">
+          <div class="grid-2">
+            <div class="card">
+              <h3>İnteraktif Karar Motoru (Canlı Test)</h3>
+              <p class="card-desc">
+                Aşağıdaki değerleri değiştirerek sistemin vanaları nasıl
+                otomatik yönettiğini test edin.
+              </p>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <label for="moisture-slider"
+                    >Sera Bölgesi A — Toprak Nemi</label
+                  >
+                  <strong id="moisture-val">%42</strong>
+                </div>
+                <input
+                  type="range"
+                  id="moisture-slider"
+                  min="5"
+                  max="90"
+                  value="42"
+                />
+              </div>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <label for="rain-slider"
+                    >Yarınki Yağış İhtimali (Hava Durumu API)</label
+                  >
+                  <strong id="rain-val">%80</strong>
+                </div>
+                <input
+                  type="range"
+                  id="rain-slider"
+                  min="0"
+                  max="100"
+                  value="80"
+                />
+              </div>
+
+              <div class="decision-box" id="decision-box">
+                <h4 id="decision-title">Sulama Ertelendi</h4>
+                <p id="decision-desc">
+                  Yarın %80 yağış beklendiği için gereksiz su tüketimini önlemek
+                  amacıyla vana kapalı tutuluyor.
+                </p>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Bölge Vana Durumları</h3>
+              <p class="card-desc">
+                Kampüs ve sera alanlarının anlık nem ve vana durumu
+              </p>
+              <div class="zone-list">
+                <div class="zone-item">
+                  <div>
+                    <strong>Sera Bölgesi A</strong>
+                    <p>Domates & Biber • Sensör #ESP-01</p>
+                  </div>
+                  <span class="pill" id="zone-a-status">Kapalı</span>
+                </div>
+                <div class="zone-item">
+                  <div>
+                    <strong>Kampüs Park Alanı</strong>
+                    <p>Peyzaj Çim • Sensör #ESP-02</p>
+                  </div>
+                  <span class="pill">Kapalı</span>
+                </div>
+                <div class="zone-item">
+                  <div>
+                    <strong>Meyve Bahçesi</strong>
+                    <p>Damlama Hattı • Sensör #ESP-03</p>
+                  </div>
+                  <span class="pill">Kapalı</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEKME 3: SU & KAÇAK TAKİBİ -->
+        <section id="tab-water" class="tab-content">
+          <div class="grid-2">
+            <div class="card">
+              <h3>Yağmur Suyu & Gri Su Depoları</h3>
+              <p class="card-desc">
+                Sürdürülebilir şehir altyapısı için yeniden kullanım takibi
+              </p>
+
+              <div class="tank-group">
+                <div class="control-header">
+                  <span>Yağmur Suyu Hasadı Deposu</span>
+                  <strong>%74 (3.700 L)</strong>
+                </div>
+                <div class="progress">
+                  <div class="progress-bar teal" style="width: 74%"></div>
+                </div>
+              </div>
+
+              <div class="tank-group">
+                <div class="control-header">
+                  <span>Gri Su Geri Dönüşüm Tankı</span>
+                  <strong>%58 (1.740 L)</strong>
+                </div>
+                <div class="progress">
+                  <div class="progress-bar blue" style="width: 58%"></div>
+                </div>
+              </div>
+
+              <div class="tank-group">
+                <div class="control-header">
+                  <span>Şebeke Basınç & Akış Sağlığı</span>
+                  <strong id="pipe-health-label">Normal (3.2 bar)</strong>
+                </div>
+                <div class="progress">
+                  <div
+                    class="progress-bar green"
+                    id="pipe-health-bar"
+                    style="width: 96%"
+                  ></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Kayıp–Kaçak (Sızıntı) Erken Uyarı Simülasyonu</h3>
+              <p class="card-desc">
+                Şebeke hattındaki anormal akış artışını test etmek için butona
+                basın.
+              </p>
+              <div class="leak-status" id="leak-box">
+                <h4 id="leak-title">Tüm Hatlar Normal</h4>
+                <p id="leak-desc">
+                  Boru hatlarında herhangi bir sızıntı veya beklenmeyen basınç
+                  düşüşü algılanmadı.
+                </p>
+              </div>
+              <button class="btn-primary" id="leak-btn">
+                🚨 Bölge B Sızıntı Testini Başlat
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEKME 4: NASIL ÇALIŞIR & ETKİ -->
+        <section id="tab-calculator" class="tab-content">
+          <div class="card" style="margin-bottom: 18px">
+            <h3>Sistem Mimarisi (Veri Akışı)</h3>
+            <p class="card-desc">
+              Bilgisayar mühendisliği katmanlarının saha donanımıyla
+              entegrasyonu
+            </p>
+            <div class="flow">
+              <div class="flow-step">
+                <span class="step-num">1</span>
+                <strong>Sensör Katmanı</strong>
+                <p>ESP32 + Toprak Nem & Akış Sensörü</p>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step">
+                <span class="step-num">2</span>
+                <strong>Veri İletimi</strong>
+                <p>MQTT / Wi-Fi + Hava Durumu API</p>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step">
+                <span class="step-num">3</span>
+                <strong>Karar Motoru</strong>
+                <p>Nem + Yağış kural analizi</p>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step">
+                <span class="step-num">4</span>
+                <strong>Otomasyon & Panel</strong>
+                <p>Vana kontrolü & Canlı web arayüzü</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Yıllık Su & Maliyet Tasarrufu Hesaplayıcı</h3>
+            <p class="card-desc">
+              Sulanan alan büyüklüğünü seçerek AquaSmart'ın tahmini katkısını
+              görün.
+            </p>
+            <div class="control-group">
+              <div class="control-header">
+                <label for="area-slider">Sulanan Alan Büyüklüğü</label>
+                <strong id="area-val">500 m²</strong>
+              </div>
+              <input
+                type="range"
+                id="area-slider"
+                min="100"
+                max="5000"
+                step="100"
+                value="500"
+              />
+            </div>
+            <div class="grid-3">
+              <div class="mini-stat">
+                <span>Tahmini Yıllık Su Tasarrufu</span>
+                <strong id="calc-water">~73.000 L</strong>
+              </div>
+              <div class="mini-stat">
+                <span>Tahmini Maliyet Kazancı</span>
+                <strong id="calc-money">~3.650 ₺</strong>
+              </div>
+              <div class="mini-stat">
+                <span>Karbon Salımı Azaltımı</span>
+                <strong id="calc-co2">~22 kg CO₂</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
